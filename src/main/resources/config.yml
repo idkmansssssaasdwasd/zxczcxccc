@@ -1,0 +1,36 @@
+# CustomDisc configuration
+
+tools:
+  # "auto" = download yt-dlp / ffmpeg / deno into plugins/customdisc/bin on first start
+  # (a copy found on the server PATH is used if downloading is impossible).
+  # Or give an absolute path / command name to use your own copy.
+  yt-dlp: "auto"
+  ffmpeg: "auto"
+  deno: "auto"          # JavaScript runtime yt-dlp needs for YouTube. "auto", a path, or "off"
+  update-interval-days: 3
+  # Extra yt-dlp arguments. If YouTube answers "Sign in to confirm you're not a bot",
+  # export cookies from a (throw-away) logged-in browser profile and use:
+  # yt-dlp-extra-args: ["--cookies", "/home/minecraft/cookies.txt"]
+  yt-dlp-extra-args: []
+
+limits:
+  max-duration-seconds: 0      # 0 = unlimited
+  download-timeout-seconds: 600
+  allow-generic-urls: true     # allow direct audio links / sites outside the well-known list
+
+cache:
+  directory: "cache"
+
+jukebox:
+  range: 64.0     # blocks (vanilla music discs: 64)
+  volume: 1.0     # server-side gain, 1.0 = original
+
+mp3:
+  range: 24.0     # everyone within this many blocks of the holder hears it
+  volume: 1.0     # server-side gain
+  default-volume-percent: 100   # players change theirs with /customdisc volume or shift+click
+
+recipe:
+  enabled: true
+  center-material: JUKEBOX
+  top-material: GLASS_PANE      # top-middle slot of the recipe
